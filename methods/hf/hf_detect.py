@@ -45,7 +45,7 @@ def main() -> None:
     ap.add_argument("image", type=Path)
     ap.add_argument("--min-freq", type=int, default=6, help="u+v がこの値以上の係数を高周波とみなす")
     ap.add_argument("--threshold", type=float, default=1.5, help="log10(1+高周波エネルギー) の閾値")
-    ap.add_argument("--out", type=Path, default=Path("output/hf"))
+    ap.add_argument("--out", type=Path, default=Path(__file__).parent / "results" / "latest")
     args = ap.parse_args()
 
     img = Image.open(args.image)

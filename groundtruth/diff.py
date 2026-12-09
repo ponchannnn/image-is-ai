@@ -23,7 +23,7 @@ def main() -> None:
     ap.add_argument("jpeg", type=Path, help="AIに渡したJPEG")
     ap.add_argument("ai_png", type=Path, help="AIが返したPNG")
     ap.add_argument("--threshold", type=int, default=0, help="この値を超える差を『変更』とみなす")
-    ap.add_argument("--out", type=Path, default=Path("output"))
+    ap.add_argument("--out", type=Path, default=Path(__file__).parent / "results" / "latest")
     args = ap.parse_args()
 
     a, b = load_rgb(args.jpeg), load_rgb(args.ai_png)

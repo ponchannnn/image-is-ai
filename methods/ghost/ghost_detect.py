@@ -14,12 +14,14 @@
 """
 import argparse
 import io
+import sys
 from pathlib import Path
 
 import numpy as np
 from PIL import Image
 
-from forensics_common import block_mean, evaluate, robust_mask, save_results
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))  # リポジトリ直下を import 対象にする
+from common.forensics_common import block_mean, evaluate, robust_mask, save_results
 
 QUALITIES = list(range(2, 31, 1)) + list(range(35, 96, 5))
 
@@ -51,7 +53,7 @@ def main() -> None:
     ap.add_argument("--z", type=float, default=3.0, help="中央値から何σ外れたら疑わしいとするか")
     ap.add_argument("--min-score", type=float, default=0.05, help="これ以下の ghost スコアは疑わしいとしない")
     ap.add_argument("--gt", type=Path, help="正解マスク(採点用)")
-    ap.add_argument("--out", type=Path, default=Path("output/ghost"))
+    ap.add_argument("--out", type=Path, default=Path(__file__).parent / "results" / "latest")
     args = ap.parse_args()
 
     img = Image.open(args.image).convert("RGB")
