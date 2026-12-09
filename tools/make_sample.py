@@ -5,14 +5,17 @@
 3. images/ai_ideal.png   : 理想的なAI出力の模擬(ゴミ箱以外は完全に無変更)
 4. images/ai_realistic.png: 現実的なAI出力の模擬(全体に微小ノイズ + ゴミ箱)
 """
-from pathlib import Path
 
 import numpy as np
+import sys
 from PIL import Image, ImageDraw, ImageFilter
+from pathlib import Path
 
-from jpeg_params import png_to_jpeg
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # リポジトリ直下を import 対象にする
+from common.jpeg_params import png_to_jpeg
 
-IMG_DIR = Path("images")
+ROOT = Path(__file__).resolve().parents[1]
+IMG_DIR = ROOT / "data" / "sample"
 W, H = 640, 480
 
 

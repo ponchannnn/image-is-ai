@@ -24,23 +24,35 @@ AI（Gemini、ChatGPT など）に写真の一部を加工させたとき、**�
 ## 環境
 - Windows 11、Python 3.13（Pillow 12、numpy、scipy、scikit-learn）。OpenCV は未導入
 - Git Bash から日本語を出力すると文字化けするので `python -X utf8` で実行する
-- JPEG の保存は `jpeg_params.py` 経由で行い、エンコーダとパラメータを固定する
+- JPEG の保存は `common/jpeg_params.py` 経由で行い、エンコーダとパラメータを固定する
+- スクリプトはどのディレクトリからでも実行できる（各スクリプトがリポジトリ直下を import パスに追加する）
 
-## ファイル構成
-| ファイル | 役割 |
-|---|---|
-| `jpeg_params.py` | JPEG 固定パラメータと `save_jpeg()` / `png_to_jpeg()` |
-| `make_jpeg.py` | PNG → AIに渡すJPEG（`--quality` 指定可） |
-| `diff.py` | 2枚の画素差分。**正解マスク作成（採点）専用** |
-| `hf_detect.py` | 8×8ブロックDCTの高周波エネルギーで判定 |
-| `qgrid_detect.py` | DCT係数が入力品質の量子化格子からどれだけずれているかで判定 |
-| `ghost_detect.py` | JPEG Ghost：同じ品質で再圧縮したときの変化量で判定（品質の自動推定つき） |
-| `chroma_detect.py` | 色（Cb/Cr）の高周波で判定。グリッドに依存しない |
-| `forensics_common.py` | 検出スクリプト共通（閾値処理・結果画像の保存・採点） |
-| `make_sample.py` / `simulate_hf.py` | 検証用の合成画像を作る |
-| `images/` | 実験に使う実画像（AIの入出力） |
-| `images_sim/`, `images_sample/` | 合成画像 |
-| `output/` | 各スクリプトの結果画像 |
-| `work/` | 一時ファイル |
+## フォルダ構成
+手法ごとのフォルダに、スクリプトとその結果（`results/`）をまとめている。
+
+```
+common/                 共通モジュール
+  jpeg_params.py          JPEG 固定パラメータと save_jpeg() / png_to_jpeg()
+  forensics_common.py     検出スクリプト共通（閾値処理・結果画像の保存・採点）
+tools/                  データを作る道具
+  make_jpeg.py            PNG → AIに渡すJPEG（--quality 指定可）
+  make_sample.py          合成画像（data/sample/）を作る
+  simulate_hf.py          高周波手法の検証用合成画像（data/sim/）を作る
+data/
+  real/                   実験に使う実画像（AIの入出力）
+  sim/, sample/           合成画像
+groundtruth/            正解マスク作成（採点専用。判定には使わない）
+  diff.py                 2枚の画素差分
+  results/                正解マスクなど
+methods/                検出手法（判定は最終画像だけで行う）
+  hf/                     8×8ブロックDCTの高周波エネルギー
+  qgrid/                  DCT係数が入力品質の量子化格子からどれだけずれているか
+  ghost/                  JPEG Ghost：同じ品質で再圧縮したときの変化量（品質の自動推定つき）
+  chroma/                 色（Cb/Cr）の高周波。グリッドに依存しない
+    *_detect.py, results/<条件名>/
+archive/chatgpt_alignment/  元画像で位置合わせした中間ファイル（ルール違反のため参考扱い）
+```
+
+- 結果を残すときは `--out methods/<手法>/results/<条件名>` を指定する。省略すると `results/latest/` に出力され、git には入らない
 
 経緯と結果は `research.md` にまとめている。

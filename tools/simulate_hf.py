@@ -8,14 +8,17 @@ images_sim/
   noprior_q100.jpg : 対照。低品質を経由せず original に直接ゴミ箱 → quality 100
 """
 import argparse
+import sys
 from pathlib import Path
 
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 
-from jpeg_params import save_jpeg
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # リポジトリ直下を import 対象にする
+from common.jpeg_params import save_jpeg
 
-OUT = Path("images_sim")
+ROOT = Path(__file__).resolve().parents[1]
+OUT = ROOT / "data" / "sim"
 W, H = 1024, 768
 AI_PARAMS = {"quality": 100, "subsampling": 2}  # Geminiの出力に合わせる
 

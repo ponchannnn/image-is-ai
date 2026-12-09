@@ -83,9 +83,11 @@
 ## 実験データ
 | ファイル | 内容 |
 |---|---|
-| `images/original.jpg` | 元画像（Gemini が生成した部屋の画像、1376×768） |
-| `images/original_q5.jpg` | q5 でJPEG化した入力 |
-| `images/dst.png` / `dst.jpg` | ChatGPT の出力 / それを Paint で JPEG 保存したもの |
-| `output/gt_gemini/`, `output/gt_chatgpt/gt_clean.png`, `output/gt_sim/` | 採点用の正解マスク |
+| `data/real/original.jpg` | 元画像（Gemini が生成した部屋の画像、1376×768） |
+| `data/real/original_q5.jpg` | q5 でJPEG化した入力 |
+| `data/real/dst.png` / `dst.jpg` | ChatGPT の出力 / それを Paint で JPEG 保存したもの |
+| `groundtruth/results/gemini/`, `groundtruth/results/chatgpt/gt_clean.png`, `groundtruth/results/sim/` | 採点用の正解マスク |
 
-Gemini の出力（`dst_q80.jpg` など）は `images/` から削除されているので、再実験には撮り直しが必要。
+Gemini の出力（`dst_q80.jpg` など）は削除されているので、再実験には撮り直しが必要。
+
+各手法の結果画像は `methods/<手法>/results/<条件名>/` にある（例：`methods/ghost/results/sim/`）。

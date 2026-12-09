@@ -3,9 +3,11 @@
 使い方: python make_jpeg.py images/original.png images/input.jpg [--quality 20]
 """
 import argparse
+import sys
 from pathlib import Path
 
-from jpeg_params import JPEG_PARAMS, png_to_jpeg
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # リポジトリ直下を import 対象にする
+from common.jpeg_params import JPEG_PARAMS, png_to_jpeg
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()

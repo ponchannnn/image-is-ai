@@ -13,14 +13,16 @@
 """
 import argparse
 import io
+import sys
 from pathlib import Path
 
 import numpy as np
 from PIL import Image, ImageDraw
 from scipy import ndimage
 
-from hf_detect import block_dct
-from jpeg_params import save_jpeg
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))  # リポジトリ直下を import 対象にする
+from methods.hf.hf_detect import block_dct
+from common.jpeg_params import save_jpeg
 
 
 def luma_qtable(quality: int) -> np.ndarray:
@@ -38,7 +40,7 @@ def main() -> None:
     ap.add_argument("--threshold", type=float, default=0.08, help="格子からの平均距離(0〜0.5)の閾値")
     ap.add_argument("--smooth", type=int, default=3, help="スコアを平均するブロック範囲(1で無効)")
     ap.add_argument("--gt", type=Path, help="正解マスク(diff.py の diff_mask.png)。あれば精度を表示")
-    ap.add_argument("--out", type=Path, default=Path("output/qgrid"))
+    ap.add_argument("--out", type=Path, default=Path(__file__).parent / "results" / "latest")
     args = ap.parse_args()
 
     img = Image.open(args.image)

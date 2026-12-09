@@ -1,0 +1,5 @@
+__pycache__/
+*.pyc
+# 引数なしで実行したときの一時的な出力
+*/results/latest/
+methods/*/results/latest/
