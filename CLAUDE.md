@@ -49,7 +49,7 @@ methods/                検出手法（判定は最終画像だけで行う）
   qgrid/                  DCT係数が入力品質の量子化格子からどれだけずれているか
   ghost/                  JPEG Ghost：同じ品質で再圧縮したときの変化量（品質の自動推定つき）
   chroma/                 色（Cb/Cr）の高周波。グリッドに依存しない
-    *_detect.py, results/<条件名>/
+    *_detect.py, README.md（手法の説明と結果）, results/<条件名>/
 archive/chatgpt_alignment/  元画像で位置合わせした中間ファイル（ルール違反のため参考扱い）
 ```
 
